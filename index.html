@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For You</title>
+  <title>For You ❤️</title>
   <style>
     :root {
       --bg-1: #180911;
       --bg-2: #2d1020;
       --card: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 182, 200, 0.22);
+      --border: rgba(255, 182, 200, 0.24);
       --accent: #ff5c8a;
       --accent-soft: #ffb3c6;
       --text: #fff5f7;
@@ -20,12 +20,14 @@
     [hidden] { display: none !important; }
 
     body {
+      min-height: 100vh;
       min-height: 100svh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background: radial-gradient(circle at top, #47162e 0%, var(--bg-2) 42%, var(--bg-1) 100%);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 18px;
       overflow-x: hidden;
     }
@@ -48,43 +50,43 @@
     }
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.7; }
+      15% { opacity: 0.72; }
       85% { opacity: 0.45; }
-      100% { transform: translateY(-112svh) scale(1.15) rotate(24deg); opacity: 0; }
+      100% { transform: translateY(-112vh) scale(1.15) rotate(24deg); opacity: 0; }
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes bounce {
+      from { height: 5px; }
+      to { height: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .heart, .seal-btn, .eq span { animation: none !important; }
+      .heart, .seal-btn, .eq span, .card.is-open { animation: none !important; }
     }
 
-    /* Shared Stage Container */
     .stage {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 410px;
-      display: grid;
-    }
-    .view {
-      grid-area: 1 / 1;
-      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
     }
 
-    /* Closed Cover Card */
+    /* Compact Closed Cover Card */
     .cover {
       text-align: center;
-      padding: 46px 26px;
+      padding: 44px 24px;
       border-radius: 28px;
       background: linear-gradient(155deg, rgba(255, 92, 138, 0.16), rgba(255, 255, 255, 0.05));
       border: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    .cover.is-hidden {
-      opacity: 0;
-      transform: scale(0.92);
-      visibility: hidden;
-      pointer-events: none;
     }
     .seal-btn {
       width: 96px;
@@ -94,15 +96,13 @@
       border: 1px solid rgba(255, 179, 198, 0.5);
       background: radial-gradient(circle at 35% 30%, #ff85a8, #d92b62);
       color: #fff;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 0 0 10px rgba(255, 92, 138, 0.16), 0 14px 30px rgba(217, 43, 98, 0.45);
       animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
     }
     .cover h1 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: 0.3px; }
     .cover p { color: var(--muted); font-size: 0.96rem; margin-bottom: 26px; }
@@ -112,19 +112,16 @@
       color: #fff;
       font: inherit;
       font-weight: 600;
-      padding: 13px 28px;
+      padding: 13px 30px;
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 10px 24px rgba(255, 46, 109, 0.35);
     }
-    .open-cta:active { transform: scale(0.97); }
+    .open-cta:active { transform: scale(0.96); }
 
     /* Open Greeting Card */
     .card {
-      opacity: 0;
-      transform: translateY(16px) scale(0.97);
-      visibility: hidden;
-      pointer-events: none;
       padding: 18px;
       border-radius: 26px;
       background: var(--card);
@@ -133,12 +130,7 @@
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
-    .card.is-open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      visibility: visible;
-      pointer-events: auto;
-    }
+    .card.is-open { animation: cardIn 0.4s ease both; }
 
     .card-top {
       display: flex;
@@ -156,6 +148,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     /* Non-cropping Photo Frame */
@@ -186,7 +179,6 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: opacity 0.25s ease;
     }
     .nav-btn {
       position: absolute;
@@ -197,12 +189,14 @@
       height: 34px;
       border: none;
       border-radius: 50%;
-      background: rgba(18, 7, 13, 0.55);
+      background: rgba(18, 7, 13, 0.58);
       color: #fff;
       font-size: 1.15rem;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .nav-btn.prev { left: 10px; }
     .nav-btn.next { right: 10px; }
@@ -216,7 +210,7 @@
       padding: 22px 12px 10px;
       font-size: 0.85rem;
       text-align: center;
-      background: linear-gradient(to top, rgba(16, 6, 11, 0.8), transparent);
+      background: linear-gradient(to top, rgba(16, 6, 11, 0.82), transparent);
     }
 
     .dots {
@@ -273,15 +267,10 @@
       height: 5px;
       border-radius: 3px;
       background: var(--accent);
-      transition: height 0.2s ease;
     }
     .eq.playing span { animation: bounce 0.8s ease-in-out infinite alternate; }
     .eq.playing span:nth-child(2) { animation-delay: 0.18s; }
     .eq.playing span:nth-child(3) { animation-delay: 0.35s; }
-    @keyframes bounce {
-      from { height: 5px; }
-      to { height: 18px; }
-    }
 
     .seek {
       width: 100%;
@@ -309,9 +298,11 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .ctrl-btn.primary {
       width: 52px;
@@ -332,7 +323,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 150px;
+      max-height: 165px;
       overflow-y: auto;
     }
     .track-item {
@@ -349,12 +340,29 @@
       border-radius: 12px;
       text-align: left;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .track-item.active {
       background: rgba(255, 92, 138, 0.2);
       border-color: rgba(255, 92, 138, 0.45);
     }
     .track-idx { color: var(--accent-soft); font-size: 0.78rem; margin-right: 8px; }
+
+    /* Visible error badge if a future CONFIG edit has a typo */
+    .debug-err {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 99;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #4d0d1d;
+      border: 1px solid #ff5c8a;
+      color: #ffd6e0;
+      font-size: 0.8rem;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -362,21 +370,21 @@
 
   <main class="stage">
     <!-- Stage 1: Closed Greeting Card -->
-    <section class="view cover" id="cover" aria-label="Closed greeting card">
+    <section class="cover" id="cover" aria-label="Closed greeting card">
       <button class="seal-btn" id="sealBtn" type="button" aria-label="Open card and play voice">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </button>
-      <h1 id="coverTitle"></h1>
-      <p id="coverSubtitle"></p>
+      <h1 id="coverTitle">For You ❤️</h1>
+      <p id="coverSubtitle">Tap to open &amp; listen</p>
       <button class="open-cta" id="openBtn" type="button">Tap to Open</button>
     </section>
 
-    <!-- Stage 2: Open Card with Photo & Audio -->
-    <section class="view card" id="card" aria-label="Open greeting card" aria-hidden="true">
+    <!-- Stage 2: Open Card with 3 Photos & 3 Voices -->
+    <section class="card" id="card" aria-label="Open greeting card" aria-hidden="true" hidden>
       <header class="card-top">
-        <h2 id="cardTitle"></h2>
+        <h2 id="cardTitle">For You ❤️</h2>
         <button class="ghost-btn" id="closeBtn" type="button">Close</button>
       </header>
 
@@ -389,13 +397,13 @@
       </div>
       <div class="dots" id="photoDots" aria-label="Photo indicators"></div>
 
-      <p class="note" id="cardNote"></p>
+      <p class="note" id="cardNote">Ei choto card-ta sudhu tor jonno. I love you!</p>
 
       <div class="player">
         <div class="now-playing">
           <div>
-            <div class="track-title" id="trackTitle">No audio</div>
-            <div class="track-sub" id="trackSub"></div>
+            <div class="track-title" id="trackTitle">I Love You</div>
+            <div class="track-sub" id="trackSub">Voice 1</div>
           </div>
           <div class="eq" id="eq" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
@@ -425,7 +433,21 @@
     </section>
   </main>
 
+  <div class="debug-err" id="debugErr" hidden></div>
+  <noscript>
+    <div class="debug-err">Browser-e JavaScript bondho ache—Settings theke JS on kor.</div>
+  </noscript>
   <audio id="audio" preload="metadata"></audio>
+
+  <!-- Separate error catcher so even a future CONFIG syntax typo shows up -->
+  <script>
+    window.addEventListener("error", function (e) {
+      const box = document.getElementById("debugErr");
+      if (!box) return;
+      box.hidden = false;
+      box.textContent = "JS Error: " + (e.message || "Code check kor") + (e.lineno ? " (Line " + e.lineno + ")" : "");
+    });
+  </script>
 
   <script>
     // ====== SUDHU EI CONFIG OBJECT-TA EDIT KORBI ======
@@ -435,21 +457,23 @@
       note: "Ei choto card-ta sudhu tor jonno. I love you!",
       slideIntervalMs: 4500,
 
-      // Notun photo add korte file upload kore niche 1ta line jog kor
+      // 3-te photo direct repo root-e upload kor (extension exact match rakhis)
       photos: [
-        { src: "photo1.jpg", caption: "My favorite smile" },
-        // { src: "photo2.jpg", caption: "Another memory" },
+        { src: "photo1.jpg", caption: "Memory 1" },
+        { src: "photo2.jpg", caption: "Memory 2" },
+        { src: "photo3.jpg", caption: "Memory 3" }
       ],
 
-      // Notun voice (.mp3 / .m4a / .wav) upload kore niche 1ta line jog kor
+      // 3-te audio direct repo root-e upload kor (.m4a/.wav hole extension change koris)
       tracks: [
-        { src: "voice1.mp3", title: "I Love You", subtitle: "Voice Note 1" },
-        // { src: "voice2.mp3", title: "Aro Ekta Kotha", subtitle: "Voice Note 2" },
+        { src: "voice1.mp3", title: "I Love You", subtitle: "Voice 1" },
+        { src: "voice2.mp3", title: "Special Message", subtitle: "Voice 2" },
+        { src: "voice3.mp3", title: "Always With You", subtitle: "Voice 3" }
       ]
     };
     // ==================================================
 
-    const $ = (id) => document.getElementById(id);
+    const $ = function (id) { return document.getElementById(id); };
     const el = {
       hearts: $("hearts"),
       cover: $("cover"),
@@ -484,14 +508,6 @@
       audio: $("audio")
     };
 
-    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
-      '<rect width="400" height="500" fill="#2b111e"/>' +
-      '<text x="200" y="235" text-anchor="middle" font-size="72" fill="#ff5c8a">&#10084;</text>' +
-      '<text x="200" y="295" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffd6e0">photo1.jpg missing in repo</text>' +
-      '</svg>'
-    );
-
     const state = {
       isOpen: false,
       photoIdx: 0,
@@ -504,35 +520,44 @@
       trackEls: []
     };
 
-    // Format seconds safely into m:ss
+    function makeFallbackImg(filename) {
+      const safeName = String(filename || "photo").replace(/[<>&"']/g, "");
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
+        '<rect width="400" height="500" fill="#2b111e"/>' +
+        '<text x="200" y="220" text-anchor="middle" font-size="72" fill="#ff5c8a">&#10084;</text>' +
+        '<text x="200" y="280" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffd6e0">File pawa jayni:</text>' +
+        '<text x="200" y="308" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">' + safeName + '</text>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
     function formatTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return "0:00";
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
-      return `${m}:${s.toString().padStart(2, "0")}`;
+      return m + ":" + String(s).padStart(2, "0");
     }
 
     function wrapIndex(index, len) {
       return ((index % len) + len) % len;
     }
 
-    // Build constant-count background hearts in one DocumentFragment
     function initHearts() {
       const frag = document.createDocumentFragment();
       for (let i = 0; i < 14; i++) {
         const span = document.createElement("span");
         span.className = "heart";
         span.textContent = "❤";
-        span.style.left = `${(i * 7.3) % 96 + 2}%`;
-        span.style.fontSize = `${14 + (i % 4) * 5}px`;
-        span.style.animationDuration = `${8 + (i % 5) * 2.1}s`;
-        span.style.animationDelay = `${-(i * 1.1)}s`;
+        span.style.left = (((i * 7.3) % 96) + 2) + "%";
+        span.style.fontSize = (14 + (i % 4) * 5) + "px";
+        span.style.animationDuration = (8 + (i % 5) * 2.1) + "s";
+        span.style.animationDelay = (-(i * 1.1)) + "s";
         frag.appendChild(span);
       }
       el.hearts.appendChild(frag);
     }
 
-    // Photo gallery setup & O(1) active dot switching
     function initPhotos() {
       const count = CONFIG.photos.length;
       const multi = count > 1;
@@ -545,9 +570,9 @@
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "dot";
-        dot.setAttribute("aria-label", `Photo ${i + 1}`);
-        dot.addEventListener("click", () => {
-          showPhoto(i);
+        dot.setAttribute("aria-label", "Photo " + (i + 1));
+        dot.addEventListener("click", function () {
+          showPhoto(i, false);
           restartSlideshow();
         });
         state.dotEls.push(dot);
@@ -555,22 +580,24 @@
       }
       el.photoDots.appendChild(frag);
 
-      el.photoMain.addEventListener("error", () => {
-        if (el.photoMain.dataset.fallback) return;
+      el.photoMain.addEventListener("error", function () {
+        if (el.photoMain.dataset.fallback === "1") return;
+        const item = CONFIG.photos[state.photoIdx];
         el.photoMain.dataset.fallback = "1";
-        el.photoMain.src = FALLBACK_IMG;
+        el.photoMain.src = makeFallbackImg(item ? item.src : "photo");
         el.photoBlur.hidden = true;
       });
 
-      if (count > 0) showPhoto(0, true);
-      else {
-        el.photoMain.src = FALLBACK_IMG;
+      if (count > 0) {
+        showPhoto(0, true);
+      } else {
+        el.photoMain.src = makeFallbackImg("No photos in CONFIG");
         el.photoBlur.hidden = true;
         el.photoCaption.hidden = true;
       }
     }
 
-    function showPhoto(nextIdx, initial = false) {
+    function showPhoto(nextIdx, initial) {
       const count = CONFIG.photos.length;
       if (count === 0) return;
 
@@ -601,10 +628,11 @@
     function restartSlideshow() {
       stopSlideshow();
       if (!state.isOpen || CONFIG.photos.length <= 1) return;
-      state.slideTimer = setInterval(() => showPhoto(state.photoIdx + 1), CONFIG.slideIntervalMs);
+      state.slideTimer = setInterval(function () {
+        showPhoto(state.photoIdx + 1, false);
+      }, CONFIG.slideIntervalMs);
     }
 
-    // Audio playlist setup & O(1) active row switching
     function initTracks() {
       const count = CONFIG.tracks.length;
       const multi = count > 1;
@@ -622,7 +650,7 @@
         const left = document.createElement("span");
         const idxSpan = document.createElement("span");
         idxSpan.className = "track-idx";
-        idxSpan.textContent = `${i + 1}.`;
+        idxSpan.textContent = (i + 1) + ".";
         left.appendChild(idxSpan);
         left.appendChild(document.createTextNode(track.title));
 
@@ -632,7 +660,9 @@
 
         btn.appendChild(left);
         btn.appendChild(sub);
-        btn.addEventListener("click", () => loadTrack(i, true));
+        btn.addEventListener("click", function () {
+          loadTrack(i, true, false);
+        });
 
         state.trackEls.push(btn);
         frag.appendChild(btn);
@@ -640,7 +670,7 @@
       el.playlist.appendChild(frag);
 
       if (count > 0) loadTrack(0, false, true);
-      else el.audioStatus.textContent = "CONFIG.tracks-e ekta audio file add kor.";
+      else el.audioStatus.textContent = "CONFIG.tracks-e audio file add kor.";
     }
 
     function setPlayingUI(playing) {
@@ -652,4 +682,175 @@
     function safePlay() {
       if (CONFIG.tracks.length === 0) return;
       el.audioStatus.textContent = "";
-      const p = el.audio.p
+      try {
+        const p = el.audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {
+            setPlayingUI(true);
+          }).catch(function () {
+            setPlayingUI(false);
+            const cur = CONFIG.tracks[state.trackIdx];
+            el.audioStatus.textContent = "Play chap (ba file check kor: " + (cur ? cur.src : "") + ")";
+          });
+        }
+      } catch (err) {
+        setPlayingUI(false);
+        el.audioStatus.textContent = "Play button-e tap kor.";
+      }
+    }
+
+    function loadTrack(nextIdx, autoplay, initial) {
+      const count = CONFIG.tracks.length;
+      if (count === 0) return;
+
+      const prevIdx = state.trackIdx;
+      state.trackIdx = wrapIndex(nextIdx, count);
+      const track = CONFIG.tracks[state.trackIdx];
+
+      if (!initial && state.trackEls[prevIdx]) state.trackEls[prevIdx].classList.remove("active");
+      if (state.trackEls[state.trackIdx]) state.trackEls[state.trackIdx].classList.add("active");
+
+      el.trackTitle.textContent = track.title;
+      el.trackSub.textContent = track.subtitle || "";
+      el.seekBar.value = "0";
+      el.curTime.textContent = "0:00";
+      el.durTime.textContent = "0:00";
+      el.audioStatus.textContent = "";
+      el.audio.src = encodeURI(track.src);
+      el.audio.load();
+      setPlayingUI(false);
+
+      if (autoplay) safePlay();
+    }
+
+    function openCard() {
+      state.isOpen = true;
+      el.cover.hidden = true;
+      el.cover.setAttribute("aria-hidden", "true");
+      el.card.hidden = false;
+      el.card.classList.remove("is-open");
+      void el.card.offsetWidth;
+      el.card.classList.add("is-open");
+      el.card.setAttribute("aria-hidden", "false");
+      safePlay();
+      restartSlideshow();
+    }
+
+    function closeCard() {
+      state.isOpen = false;
+      try {
+        el.audio.pause();
+        el.audio.currentTime = 0;
+      } catch (err) {
+        // Ignore if audio metadata hasn't loaded yet
+      }
+      setPlayingUI(false);
+      stopSlideshow();
+      el.card.classList.remove("is-open");
+      el.card.hidden = true;
+      el.card.setAttribute("aria-hidden", "true");
+      el.cover.hidden = false;
+      el.cover.setAttribute("aria-hidden", "false");
+    }
+
+    function bindEvents() {
+      el.openBtn.addEventListener("click", openCard);
+      el.sealBtn.addEventListener("click", openCard);
+      el.closeBtn.addEventListener("click", closeCard);
+
+      el.photoPrev.addEventListener("click", function () {
+        showPhoto(state.photoIdx - 1, false);
+        restartSlideshow();
+      });
+      el.photoNext.addEventListener("click", function () {
+        showPhoto(state.photoIdx + 1, false);
+        restartSlideshow();
+      });
+
+      el.photoFrame.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        state.touchStartX = e.touches[0].clientX;
+        state.touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      el.photoFrame.addEventListener("touchend", function (e) {
+        if (CONFIG.photos.length <= 1 || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - state.touchStartX;
+        const dy = e.changedTouches[0].clientY - state.touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          showPhoto(state.photoIdx + (dx < 0 ? 1 : -1), false);
+          restartSlideshow();
+        }
+      }, { passive: true });
+
+      el.playPauseBtn.addEventListener("click", function () {
+        if (CONFIG.tracks.length === 0) return;
+        if (el.audio.paused) safePlay();
+        else {
+          el.audio.pause();
+          setPlayingUI(false);
+        }
+      });
+
+      el.trackPrev.addEventListener("click", function () {
+        loadTrack(state.trackIdx - 1, true, false);
+      });
+      el.trackNext.addEventListener("click", function () {
+        loadTrack(state.trackIdx + 1, true, false);
+      });
+
+      el.audio.addEventListener("loadedmetadata", function () {
+        el.durTime.textContent = formatTime(el.audio.duration);
+      });
+      el.audio.addEventListener("timeupdate", function () {
+        if (state.isSeeking || !Number.isFinite(el.audio.duration) || el.audio.duration <= 0) return;
+        el.seekBar.value = String(Math.round((el.audio.currentTime / el.audio.duration) * 1000));
+        el.curTime.textContent = formatTime(el.audio.currentTime);
+      });
+      el.audio.addEventListener("play", function () { setPlayingUI(true); });
+      el.audio.addEventListener("pause", function () { setPlayingUI(false); });
+      el.audio.addEventListener("error", function () {
+        setPlayingUI(false);
+        const cur = CONFIG.tracks[state.trackIdx];
+        el.audioStatus.textContent = "Audio pawa jayni: " + (cur ? cur.src : "");
+      });
+      el.audio.addEventListener("ended", function () {
+        if (state.trackIdx < CONFIG.tracks.length - 1) {
+          loadTrack(state.trackIdx + 1, true, false);
+        } else {
+          try { el.audio.currentTime = 0; } catch (err) {}
+          setPlayingUI(false);
+        }
+      });
+
+      const endSeek = function () {
+        if (!state.isSeeking) return;
+        state.isSeeking = false;
+        if (Number.isFinite(el.audio.duration) && el.audio.duration > 0) {
+          el.audio.currentTime = (Number(el.seekBar.value) / 1000) * el.audio.duration;
+        }
+      };
+      el.seekBar.addEventListener("input", function () {
+        state.isSeeking = true;
+        if (Number.isFinite(el.audio.duration) && el.audio.duration > 0) {
+          el.curTime.textContent = formatTime((Number(el.seekBar.value) / 1000) * el.audio.duration);
+        }
+      });
+      el.seekBar.addEventListener("change", endSeek);
+      el.seekBar.addEventListener("pointerup", endSeek);
+      el.seekBar.addEventListener("touchend", endSeek);
+      el.seekBar.addEventListener("blur", endSeek);
+    }
+
+    // Boot
+    el.coverTitle.textContent = CONFIG.title;
+    el.coverSubtitle.textContent = CONFIG.subtitle;
+    el.cardTitle.textContent = CONFIG.title;
+    el.cardNote.textContent = CONFIG.note;
+    initHearts();
+    initPhotos();
+    initTracks();
+    bindEvents();
+  </script>
+</body>
+</html>
